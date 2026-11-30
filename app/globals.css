@@ -857,3 +857,11 @@ a.sv-badge:hover { text-decoration: none; border-color: var(--gold); }
 .hero-vid .btn { flex: none; }
 @media (max-width: 760px) { .hero-vid { margin-top: -16px; height: 78vh; } .hero-txt .lead { font-size: 16px; } .hero-shade { background: linear-gradient(180deg, rgba(8,11,18,.45) 0%, rgba(8,11,18,.35) 55%, var(--bg) 100%); } }
 .hero-vid .btn.ghost { background: rgba(8, 11, 18, .55); color: #fff; border-color: rgba(255,255,255,.5); backdrop-filter: blur(6px); }
+/* начално видео: текстът е малък, долу вляво, за да се вижда клипът */
+.hero-vid { align-items: end; }
+.hero-txt { padding-bottom: 56px; }
+.hero-txt h1 { max-width: 520px; font-size: clamp(24px, 2.7vw, 40px); line-height: 1.15; margin: 6px 0 8px; }
+.hero-txt .lead { font-size: 15px; max-width: 440px; margin: 0 0 14px; }
+.hero-txt .eyebrow { font-size: 11px; }
+.hero-shade { background: linear-gradient(180deg, transparent 45%, rgba(8, 11, 18, .7) 88%, var(--bg) 100%); }
+@media (max-width: 760px) { .hero-txt { padding-bottom: 28px; } .hero-shade { background: linear-gradient(180deg, transparent 35%, rgba(8,11,18,.75) 85%, var(--bg) 100%); } }
