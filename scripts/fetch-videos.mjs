@@ -54,6 +54,29 @@ for (const [name, files] of Object.entries(VIDEOS)) {
   }
 }
 
+// Начално видео на хоум страницата: светло, върви само на цикъл
+const HERO = { home: 'https://d8j0ntlcm91z4.cloudfront.net/user_3Hb8aAx5bTAdhpgfXGPPCxJrCKL/hf_20261130_132449_bf3766e8-d35f-4121-a894-f21302c94c15.mp4' };
+for (const [name, url] of Object.entries(HERO)) {
+  const key = name + '-hero-' + createHash('md5').update('h1' + url).digest('hex').slice(0, 10);
+  const cm = `${CACHE}/${key}.mp4`, cj = `${CACHE}/${key}.jpg`;
+  try {
+    if (!existsSync(cm) || !existsSync(cj)) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const tmp = `${CACHE}/${key}.src.mp4`;
+      writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+      ff(['-i', tmp, '-an', '-vf', 'scale=1600:-2,fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', cm]);
+      ff(['-i', cm, '-frames:v', '1', '-q:v', '3', cj]);
+      rmSync(tmp);
+    }
+    copyFileSync(cm, `${OUT}/${name}-hero.mp4`);
+    copyFileSync(cj, `${OUT}/${name}-hero.jpg`);
+    console.log('hero ok:', name, `(${(statSync(cm).size / 1e6).toFixed(1)} MB)`);
+  } catch (e) {
+    console.warn('hero skipped:', name, '-', e.message);
+  }
+}
+
 // Фотореалистичните кадри по етапи (FLUX 3), по реда на етапите
 const STILLS = {
   stroitelstvo: ['174520_2be2d600-6b4c-4d42-a3c5-1d6a97cf56c0', '174521_f2839bf4-431a-435b-a20f-4d78e257abc0', '174550_0eea87e0-5543-4d9c-8176-6e1c5518d260', '174529_de93a3c2-8e18-490d-a12a-d919d7264f86', '174333_67b7e75c-9399-4b67-9664-232e0367523d'],

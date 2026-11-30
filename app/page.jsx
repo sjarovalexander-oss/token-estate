@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from './providers';
 import { Reveal, Count } from '../components/Bits';
-import { Film } from '../components/Film';
+import { Hero } from '../components/Film';
 import { CATS, PROJECTS, PROFILES, DEPOSIT, annual, eur, retLabel } from '../lib/data';
 import { usePrefs, CATS_EN } from '../lib/brand';
 
@@ -33,7 +33,7 @@ export default function Home() {
 
   return (
     <>
-      <Film name="home" height="420vh">
+      <Hero name="home">
         <div className="eyebrow">{t('Платформа за токенизация на реални активи', 'Real-asset tokenization platform')}</div>
         <h1>{t('Инвестирай на части в сгради, енергия, хотели и земя', 'Invest in fractions of buildings, energy, hotels and land')}</h1>
         <p className="lead">{t('Реални проекти, разделени на токени от ', 'Real projects split into tokens from ')}<b>500 €</b>{t('. Избираш секция, следиш проекта на живо и получаваш своя дял от дохода.', '. Pick a section, follow the project live and receive your share of the income.')}</p>
@@ -41,12 +41,12 @@ export default function Home() {
           <a className="btn" href="#sections">{t('Виж шестте секции', 'See the six sections')}</a>
           <Link className="btn ghost lg" href="/portfolio">{t('Сглоби портфейл', 'Build a portfolio')}</Link>
         </div>
-      </Film>
+      </Hero>
 
       <section className="story-intro" id="sections">
         <div className="eyebrow">{t('Шест секции · шест филма', 'Six sections · six films')}</div>
         <h2>{t('Избери секция и виж как се развива един проект', 'Pick a section and watch a project unfold')}</h2>
-        <p className="muted">{t('Всяка секция се отваря на отделна страница със собствен филм, който се движи със скрола.', 'Each section opens on its own page with a film that moves as you scroll.')}</p>
+        <p className="muted">{t('Всяка секция се отваря на отделна страница със собствен филм за проекта.', 'Each section opens on its own page with a film of the project.')}</p>
         <div className="kpis three" style={{ maxWidth: 760, margin: '18px auto 0' }}>
           <div className="card kpi"><span>{t('Проекти', 'Projects')}</span><b><Count to={PROJECTS.length} /></b></div>
           <div className="card kpi"><span>{t('Набрани досега', 'Raised so far')}</span><b className="gold"><Count to={raised} fmt={eur} /></b></div>

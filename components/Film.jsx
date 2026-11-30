@@ -59,6 +59,18 @@ export function Film({ name, height = '210vh', children }) {
   );
 }
 
+// Начално видео: върви само, на цикъл, без скрол ефекти
+export function Hero({ name, children }) {
+  const [ok, setOk] = useState(true);
+  return (
+    <section className="hero-vid">
+      {ok && <video src={`/video/${name}-hero.mp4`} poster={`/video/${name}-hero.jpg`} autoPlay muted loop playsInline preload="auto" onError={() => setOk(false)} />}
+      <div className="hero-shade" />
+      <div className="hero-txt">{children}</div>
+    </section>
+  );
+}
+
 // Видео фон, което върви само докато се вижда
 export function LoopVideo({ name, className = '' }) {
   const ref = useRef(null);
