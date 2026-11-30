@@ -55,7 +55,7 @@ for (const [name, files] of Object.entries(VIDEOS)) {
 }
 
 // Начално видео на хоум страницата: светло, върви само на цикъл
-const HERO = { home: 'https://d8j0ntlcm91z4.cloudfront.net/user_3Hb8aAx5bTAdhpgfXGPPCxJrCKL/hf_20261130_132449_bf3766e8-d35f-4121-a894-f21302c94c15.mp4' };
+const HERO = { home: 'https://d8j0ntlcm91z4.cloudfront.net/user_3Hb8aAx5bTAdhpgfXGPPCxJrCKL/hf_20261130_134202_585115f6-492b-4e5a-b08f-6fc67d13d7d1.mp4' };
 for (const [name, url] of Object.entries(HERO)) {
   const key = name + '-hero-' + createHash('md5').update('h1' + url).digest('hex').slice(0, 10);
   const cm = `${CACHE}/${key}.mp4`, cj = `${CACHE}/${key}.jpg`;
@@ -65,7 +65,7 @@ for (const [name, url] of Object.entries(HERO)) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const tmp = `${CACHE}/${key}.src.mp4`;
       writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
-      ff(['-i', tmp, '-an', '-vf', 'scale=1600:-2,fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', cm]);
+      ff(['-i', tmp, '-an', '-vf', 'scale=1440:-2,fps=30', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', cm]);
       ff(['-i', cm, '-frames:v', '1', '-q:v', '3', cj]);
       rmSync(tmp);
     }
