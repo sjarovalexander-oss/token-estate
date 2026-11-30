@@ -856,3 +856,4 @@ a.sv-badge:hover { text-decoration: none; border-color: var(--gold); }
 .hero-txt .eyebrow { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 .hero-vid .btn { flex: none; }
 @media (max-width: 760px) { .hero-vid { margin-top: -16px; height: 78vh; } .hero-txt .lead { font-size: 16px; } .hero-shade { background: linear-gradient(180deg, rgba(8,11,18,.45) 0%, rgba(8,11,18,.35) 55%, var(--bg) 100%); } }
+.hero-vid .btn.ghost { background: rgba(8, 11, 18, .55); color: #fff; border-color: rgba(255,255,255,.5); backdrop-filter: blur(6px); }
